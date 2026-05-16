@@ -1,0 +1,248 @@
+/* 
+  RESPONSIVE DESIGN SYSTEM FOR VIJAYA'S DENTAL
+  Covers all display sizes from small mobile to large desktop
+*/
+
+/* --- 1. Small Mobile (Up to 480px) --- */
+@media (max-width: 480px) {
+  :root {
+    font-size: 14px;
+    /* Slightly smaller base font */
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 10vw, 2.5rem) !important;
+  }
+
+  .hero-text-row {
+    font-size: 12vw !important;
+  }
+
+  .btn-ivory-pill {
+    padding: 1rem !important;
+    font-size: 0.8rem !important;
+  }
+}
+
+/* --- 2. Standard Mobile & Tablet (Up to 768px) --- */
+@media (max-width: 768px) {
+  .ivory-header {
+    padding: 0.5rem 1.5rem !important;
+  }
+
+  .logo-img-header {
+    transform: scale(1.1) !important;
+    margin-right: 1rem !important;
+  }
+
+  /* Navigation overrides for mobile */
+  .header-nav {
+    display: none !important;
+  }
+
+  .header-right {
+    position: fixed !important;
+    right: 0.8rem !important;
+    top: 1.2rem !important;
+  }
+
+  .btn-menu-trigger {
+    display: flex !important;
+  }
+
+  /* Hero Section Mobile */
+  .ivory-hero {
+    height: auto !important;
+    min-height: 100vh !important;
+    padding: 85px 0 40px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    overflow: hidden !important;
+  }
+
+  .hero-content-wrapper {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 0.25rem !important;
+    z-index: 20 !important;
+    padding: 0 1rem !important;
+    top: 0 !important;
+    left: 0 !important;
+  }
+
+  .hero-text-row {
+    position: static !important;
+    font-size: 11vw !important;
+    margin: 0 !important;
+    transform: none !important;
+    width: 100% !important;
+    line-height: 1.1 !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.5rem !important;
+  }
+
+  .row-1,
+  .row-2 {
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+
+  .row-3,
+  .row-4 {
+    justify-content: flex-end !important;
+    text-align: right !important;
+  }
+
+  .hero-center-asset {
+    position: relative !important;
+    width: 90% !important;
+    max-width: 380px !important;
+    margin: 0.25rem 0 !important;
+    top: 0 !important;
+    left: 0 !important;
+    transform: none !important;
+    z-index: 10 !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  .hero-cta-box {
+    position: relative !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 1rem auto 0 !important;
+    z-index: 30 !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  .btn-ivory-pill {
+    width: 90% !important;
+    max-width: 400px !important;
+    text-align: center !important;
+    padding: 1.2rem !important;
+    font-size: 0.9rem !important;
+  }
+
+  .hero-stats-glass {
+    display: none !important;
+  }
+
+  /* Grid & Layout Fixes */
+  .contact-premium-wrapper {
+    grid-template-columns: 1fr !important;
+  }
+
+  .contact-visual {
+    height: 300px !important;
+    min-height: auto !important;
+  }
+
+  .contact-card-ivory {
+    padding: 2rem !important;
+  }
+
+  .contact-actions {
+    flex-direction: column !important;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 3rem !important;
+    text-align: center !important;
+  }
+
+  .footer-col-brand {
+    align-items: center !important;
+  }
+
+  .logo-img-footer {
+    margin-left: 0 !important; /* Center on mobile */
+  }
+
+  .footer-bottom {
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+    text-align: center !important;
+  }
+
+  .footer-links {
+    justify-content: center !important;
+  }
+}
+
+/* --- 3. Large Tablet / Small Laptop (769px to 1024px) --- */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hero-text-row {
+    font-size: 7vw !important;
+  }
+
+  .row-1 {
+    left: 0% !important;
+    top: 5% !important;
+  }
+
+  .row-2 {
+    left: 5% !important;
+    top: 20% !important;
+  }
+
+  .row-3 {
+    right: 0% !important;
+    top: 60% !important;
+    left: auto !important;
+  }
+
+  .row-4 {
+    right: 5% !important;
+    top: 75% !important;
+    left: auto !important;
+  }
+
+  .hero-center-asset {
+    max-width: 500px !important;
+    top: 50% !important;
+  }
+
+  .hero-stats-glass {
+    padding: 1.5rem !important;
+    max-width: 300px !important;
+    left: 2rem !important;
+    bottom: 2rem !important;
+  }
+
+  .stat-value {
+    font-size: 3rem !important;
+  }
+}
+
+/* --- 4. Medium Desktop (1025px to 1440px) --- */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .hero-text-row {
+    font-size: clamp(4rem, 6vw, 8rem) !important;
+  }
+
+  .hero-center-asset {
+    max-width: 700px !important;
+  }
+}
+
+/* --- 5. Ultra-Wide Displays (1921px+) --- */
+@media (min-width: 1921px) {
+  .container {
+    max-width: 1800px !important;
+  }
+
+  .section-title {
+    font-size: 6rem !important;
+  }
+}
