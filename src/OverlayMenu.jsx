@@ -3,8 +3,9 @@ import './OverlayMenu.css';
 
 const NAV = [
   { id: 'home', label: 'Home', subtitle: 'Start journey' },
-  { id: 'about', label: 'Clinic', subtitle: 'Explore our practice' },
+  { id: 'specialists', label: 'Specialists', subtitle: 'Meet our doctors' },
   { id: 'services', label: 'Services', subtitle: 'Our expertise' },
+  { id: 'about', label: 'Gallery', subtitle: 'Explore clinic' },
   { id: 'contact', label: 'Contact', subtitle: 'Get in touch' },
 ];
 
@@ -53,7 +54,7 @@ const OverlayMenu = ({ isOpen, onClose, scrollTo }) => {
           <div className="overlay-footer">
             <div className="overlay-info">
               <p>827/A, Main Road, Kollidam</p>
-              <p>Gopalasamuthiram, Sirkazhi</p>
+              <p>Sirkazhi</p>
             </div>
             <div className="overlay-social">
             </div>

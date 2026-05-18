@@ -14,7 +14,7 @@ const CONTACT = {
   phone2: '+91 80984 19920',
   whatsapp1: 'https://wa.me/917604872064',
   whatsapp2: 'https://wa.me/918098419920',
-  address: '827/A, Main Road, Kollidam, Gopalasamuthiram, Sirkazhi',
+  address: '827/A, Main Road, Kollidam, Sirkazhi',
   hours: 'Mon–Sat: 9:00 AM – 7:00 PM · Sun: Closed',
 }
 
@@ -22,50 +22,121 @@ const MAP_EMBED = 'https://www.google.com/maps?q=827/A,+Main+Road,+Kollidam,+Gop
 
 const SERVICES = [
   {
-    title: 'General Dentistry',
-    desc: 'Comprehensive oral care and routine checkups to maintain a healthy smile for the whole family.',
-    image: new URL('./assets/service-general-dentistry.jpg', import.meta.url).href
-  },
-  {
-    title: 'Teeth Cleaning & Scaling',
-    desc: 'Professional deep cleaning to remove plaque and tartar, keeping your gums healthy and bright.',
+    title: 'Teeth Cleaning & Polishing',
+    desc: 'Professional deep cleaning and polishing to remove stubborn plaque, tartar, and surface stains, restoring a healthy shine.',
     image: new URL('./assets/service-teeth-cleaning-scaling.jpg', import.meta.url).href
   },
   {
-    title: 'Teeth Whitening',
-    desc: 'Advanced whitening treatments to restore your smile\'s natural brilliance and brightness.',
-    image: new URL('./assets/service-teeth-whitening.jpg', import.meta.url).href
-  },
-  {
-    title: 'Dental Implants',
-    desc: 'Permanent, natural-looking tooth replacements that restore function and confidence.',
-    image: new URL('./assets/service-dental-implants.jpg', import.meta.url).href
-  },
-  {
     title: 'Root Canal Treatment',
-    desc: 'Pain-free root canal therapy to save your natural tooth and eliminate infection.',
-    image: new URL('./assets/service-root-canal-treatment.jpg', import.meta.url).href
+    desc: 'Advanced painless root canal therapy designed to save infected or damaged teeth and completely restore oral health.',
+    image: new URL('./assets/service-root-canal-treatment.jpeg', import.meta.url).href
   },
   {
-    title: 'Orthodontics & Braces',
-    desc: 'Precision alignment solutions including braces and clear aligners for a perfect smile.',
+    title: 'Braces Treatment (Ceramic & Metal)',
+    desc: 'Traditional metal and aesthetic ceramic braces to correct misaligned teeth and achieve a beautifully aligned, confident smile.',
     image: new URL('./assets/service-orthodontics-braces.jpg', import.meta.url).href
   },
   {
-    title: 'Crowns & Bridges',
-    desc: 'Custom-crafted restorations to protect damaged teeth and bridge the gap of missing ones.',
-    image: new URL('./assets/service-crowns-bridges.jpg', import.meta.url).href
+    title: 'Invisible Aligners',
+    desc: 'Modern, custom-made clear aligners that discreetly and comfortably straighten teeth without metal brackets or wires.',
+    image: new URL('./assets/service-invisible-aligners.png', import.meta.url).href
   },
   {
-    title: 'Fillings & Restorations',
-    desc: 'Tooth-coloured fillings that seamlessly blend with your natural teeth for a flawless look.',
+    title: 'Cavity Fillings',
+    desc: 'Durable, tooth-colored composite restorations that seamlessly blend with your natural teeth to repair and protect from decay.',
     image: new URL('./assets/service-fillings-restorations.jpg', import.meta.url).href
   },
   {
-    title: 'Pediatric Dentistry',
-    desc: 'Gentle, child-friendly dental care designed to build healthy habits from an early age.',
-    image: new URL('./assets/service-pediatric-dentistry.jpg', import.meta.url).href
+    title: 'Advanced Gum Treatment',
+    desc: 'Specialized periodontal care to treat gum inflammation, prevent disease progression, and ensure strong, healthy supporting tissues.',
+    image: new URL('./assets/service-gum-treatment.png', import.meta.url).href
   },
+  {
+    title: 'Wisdom Teeth Removal',
+    desc: 'Safe, gentle, and comfortable surgical extraction of impacted or problematic wisdom teeth to relieve pain and prevent crowding.',
+    image: new URL('./assets/service-wisdom-teeth.png', import.meta.url).href
+  }
+]
+const SPECIALISTS = [
+  {
+    name: 'Dr. Sriram Ravi, BDS, MDS.',
+    title: 'Conservative Dentistry & Endodontist',
+    bracket: 'Consultant Root Canal Specialist',
+    role: 'Clinic Head, Vijaya\'s Dental Care',
+    isHead: true,
+    expertise: [
+      'Painless root canal treatment',
+      'Digital smile designing',
+      'Teeth whitening procedures',
+      'Dental Crown & Bridges procedures'
+    ]
+  },
+  {
+    name: 'Dr. Ramez Rahman, DMFs.',
+    title: 'Implantologist, Oral & Maxillofacial Surgeon',
+    qualification: 'MDS',
+    isHead: false,
+    expertise: [
+      'Conventional & Advanced Implant treatment',
+      'Orthognathic surgery',
+      'Facial cosmetic surgery'
+    ]
+  },
+  {
+    name: 'Dr. Arun, MDS',
+    title: 'Orthodontist & Dentofacial Orthopaedics',
+    qualification: 'MDS',
+    isHead: false,
+    expertise: [
+      'Aligners',
+      'Fixed orthodontic braces',
+      'Lingual orthodontics',
+      'Invisalign'
+    ]
+  },
+  {
+    name: 'Dr. Vetha Gayathiry, MDS',
+    title: 'Endodontist',
+    bracket: 'ENDODONTIST',
+    qualification: 'MDS',
+    isHead: false,
+    expertise: [
+      'Painless Root Canal treatment',
+      'Smile Designing',
+      'Aesthetic Ceramic Veneering'
+    ]
+  }
+]
+
+const TESTIMONIALS = [
+  {
+    name: 'Ramanathan K.',
+    rating: 5,
+    date: '1 week ago',
+    text: 'Dr. Sriram Ravi is an absolute genius! I was extremely nervous about getting a root canal, but his painless root canal treatment was completely comfortable and stress-free. The clinic has state-of-the-art facilities and a very premium atmosphere.',
+    avatar: 'R'
+  },
+  {
+    name: 'Shalini Devi',
+    rating: 5,
+    date: '3 weeks ago',
+    text: 'I got my invisible aligners done by Dr. Arun, and the results are amazing. The entire process was digitized and smooth. Highly recommend Vijaya\'s Dental Care for their advanced treatments and premium aesthetics!',
+    avatar: 'S'
+  },
+  {
+    name: 'Dr. Ananthakrishnan',
+    rating: 5,
+    date: '1 month ago',
+    text: 'Extremely professional team of specialists. Dr. Ramez Rahman did my implant treatment with absolute precision and no discomfort. This is easily the most advanced aesthetic and root canal center in the Kollidam region.',
+    avatar: 'A'
+  },
+  {
+    name: 'Priyanka Mohan',
+    rating: 5,
+    date: '2 months ago',
+    text: 'The absolute best experience! Dr. Vetha Gayathiry did a smile designing procedure for me and it was spectacular. They are very detailed, gentle, and the customer care is top-notch.',
+    avatar: 'P'
+  }
 ]
 
 function App() {
@@ -121,8 +192,9 @@ function App() {
           <GooeyNav
             items={[
               { label: "Home", href: "#home", onClick: (e) => { e.preventDefault(); scrollTo('home') } },
-              { label: "About Clinic", href: "#about", onClick: (e) => { e.preventDefault(); scrollTo('about') } },
+              { label: "Specialists", href: "#specialists", onClick: (e) => { e.preventDefault(); scrollTo('specialists') } },
               { label: "Services", href: "#services", onClick: (e) => { e.preventDefault(); scrollTo('services') } },
+              { label: "Gallery", href: "#about", onClick: (e) => { e.preventDefault(); scrollTo('about') } },
               { label: "Contact", href: "#contact", onClick: (e) => { e.preventDefault(); scrollTo('contact') } }
             ]}
             particleCount={12}
@@ -271,6 +343,50 @@ function App() {
           </div>
         </section>
 
+        <section id="specialists" className="section section-ivory">
+          <div className="container">
+            <div className="section-header reveal">
+              <span className="section-tag">Doctors</span>
+              <h2 className="section-title">Our <strong>Specialists</strong></h2>
+            </div>
+            
+            <div className="grid-specialists">
+              {SPECIALISTS.map((doc, idx) => (
+                <div 
+                  key={idx} 
+                  className={`specialist-card ${doc.isHead ? 'specialist-card-head' : '' } reveal`}
+                >
+                  <PixelCard variant="ivory" noFocus={true}>
+                    <div className="specialist-card-inner">
+                      <div className="specialist-header-box">
+                        <div className="specialist-role-badge">
+                          {doc.isHead ? doc.role : 'Specialist'}
+                        </div>
+                        <h3 className="specialist-name">{doc.name}</h3>
+                        <p className="specialist-title">{doc.title}</p>
+                        {doc.bracket && <p className="specialist-bracket">[{doc.bracket}]</p>}
+                        {doc.qualification && (
+                          <p className="specialist-qualification">
+                            Qualification: {doc.qualification}
+                          </p>
+                        )}
+                      </div>
+                      <div className="specialist-body-box">
+                        <label>Clinical Expertise</label>
+                        <ul className="specialist-expertise-list">
+                          {doc.expertise.map((exp, expIdx) => (
+                            <li key={expIdx}>{exp}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </PixelCard>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="about" className="section section-ivory">
           <div className="container">
             <div className="section-header reveal">
@@ -288,6 +404,53 @@ function App() {
 
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="testimonials" className="section section-ivory">
+          <div className="container">
+            <div className="section-header reveal">
+              <span className="section-tag">Reviews</span>
+              <h2 className="section-title">Patient <strong>Testimonials</strong></h2>
+            </div>
+
+            <div className="testimonials-grid">
+              {TESTIMONIALS.map((t, idx) => (
+                <div key={idx} className="testimonial-card reveal">
+                  <div className="testimonial-top">
+                    <div className="testimonial-avatar">{t.avatar}</div>
+                    <div className="testimonial-meta">
+                      <h4 className="testimonial-name">{t.name}</h4>
+                      <span className="testimonial-date">{t.date}</span>
+                    </div>
+                    <div className="google-logo-badge">
+                      <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" />
+                    </div>
+                  </div>
+                  <div className="testimonial-rating">
+                    {'★'.repeat(t.rating)}
+                  </div>
+                  <p className="testimonial-text">"{t.text}"</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="testimonials-cta reveal">
+              <div className="google-reviews-summary">
+                <span className="rating-num">5.0</span>
+                <span className="stars">★★★★★</span>
+                <span className="count">based on Google Reviews</span>
+              </div>
+              <a 
+                href="https://maps.app.goo.gl/aRGgAmyue1WrjofU7" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="btn-google-review"
+              >
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" className="btn-g-logo" />
+                Write a Google Review
+              </a>
             </div>
           </div>
         </section>
