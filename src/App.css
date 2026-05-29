@@ -333,6 +333,20 @@
   color: var(--color-primary);
 }
 
+/* --- Ivory Hero Sticky Scroll Track --- */
+.hero-scroll-container {
+  height: 200vh;
+  position: relative;
+}
+
+.hero-sticky-element {
+  position: sticky !important;
+  top: 0;
+  height: 100vh !important;
+  width: 100%;
+  overflow: hidden;
+}
+
 /* --- Ivory Hero Redesign --- */
 .ivory-hero {
   height: 100vh;
@@ -548,8 +562,12 @@
   transform: translate(-50%, -40%);
   width: 100%;
   max-width: min(800px, 60vw);
+  aspect-ratio: 16 / 9;
   z-index: 2;
   pointer-events: none;
+  mix-blend-mode: darken; /* Cleanest blend mode for light-gray backgrounds */
+  -webkit-mask-image: radial-gradient(ellipse 45% 50% at 50% 50%, black 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse 45% 50% at 50% 50%, black 60%, transparent 100%);
 }
 
 .hero-center-asset img {
@@ -1130,7 +1148,8 @@
   height: 80px;
   width: auto;
   object-fit: contain;
-  margin-left: -15px; /* Adjust for logo whitespace */
+  margin-left: -15px;
+  /* Adjust for logo whitespace */
 }
 
 .footer-motto {

@@ -54,11 +54,11 @@
   .ivory-hero {
     height: auto !important;
     min-height: 100vh !important;
-    padding: 85px 0 40px !important;
+    padding: 100px 0 50px !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
-    justify-content: flex-start !important;
+    justify-content: space-between !important;
     overflow: hidden !important;
   }
 
@@ -69,7 +69,7 @@
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
-    gap: 0.25rem !important;
+    gap: 0.5rem !important;
     z-index: 20 !important;
     padding: 0 1rem !important;
     top: 0 !important;
@@ -78,7 +78,7 @@
 
   .hero-text-row {
     position: static !important;
-    font-size: 11vw !important;
+    font-size: 12vw !important;
     margin: 0 !important;
     transform: none !important;
     width: 100% !important;
@@ -102,12 +102,13 @@
 
   .hero-center-asset {
     position: relative !important;
-    width: 90% !important;
-    max-width: 380px !important;
-    margin: 0.25rem 0 !important;
+    width: 160% !important; /* Scales up the 16:9 canvas so the tooth is big and prominent */
+    max-width: none !important;
+    /* -30% horizontal margin perfectly centers a 160% width element (160 - 100 = 60 / 2 = 30) */
+    margin: -1rem -30% !important; 
     top: 0 !important;
     left: 0 !important;
-    transform: none !important;
+    transform: none !important; 
     z-index: 10 !important;
     display: flex !important;
     justify-content: center !important;
@@ -119,7 +120,7 @@
     left: 0 !important;
     width: 100% !important;
     max-width: none !important;
-    margin: 1rem auto 0 !important;
+    margin: 2rem auto 0 !important;
     z-index: 30 !important;
     display: flex !important;
     justify-content: center !important;
@@ -166,7 +167,8 @@
   }
 
   .logo-img-footer {
-    margin-left: 0 !important; /* Center on mobile */
+    margin-left: 0 !important;
+    /* Center on mobile */
   }
 
   .footer-bottom {
@@ -253,17 +255,17 @@
     grid-template-columns: 1fr !important;
     gap: 2rem !important;
   }
-  
+
   .specialist-card-head .specialist-card-inner {
     grid-template-columns: 1fr !important;
   }
-  
+
   .specialist-card-head .specialist-header-box {
     border-right: none !important;
     border-bottom: 1px solid rgba(0, 0, 0, 0.03) !important;
     padding: 2.5rem !important;
   }
-  
+
   .specialist-card-head .specialist-body-box {
     padding: 2.5rem !important;
   }
@@ -282,7 +284,7 @@
     flex-direction: column !important;
     gap: 0.4rem !important;
   }
-  
+
   .google-reviews-summary .rating-num {
     font-size: 2.8rem !important;
   }

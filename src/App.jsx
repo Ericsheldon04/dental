@@ -8,13 +8,14 @@ import GooeyNav from './GooeyNav'
 import TextCursor from './TextCursor'
 import DotGrid from './DotGrid'
 import OverlayMenu from './OverlayMenu'
+import ScrollSequence from './ScrollSequence'
 
 const CONTACT = {
   phone1: '+91 76048 72064',
   phone2: '+91 80984 19920',
   whatsapp1: 'https://wa.me/917604872064',
   whatsapp2: 'https://wa.me/918098419920',
-  address: '827/A, Main Road, Kollidam, Sirkazhi',
+  address: '827/A, Main Road, Kollidam, Mayiladuthurai District.',
   hours: 'Mon–Sat: 9:00 AM – 7:00 PM · Sun: Closed',
 }
 
@@ -55,6 +56,11 @@ const SERVICES = [
     title: 'Wisdom Teeth Removal',
     desc: 'Safe, gentle, and comfortable surgical extraction of impacted or problematic wisdom teeth to relieve pain and prevent crowding.',
     image: new URL('./assets/service-wisdom-teeth.png', import.meta.url).href
+  },
+  {
+    title: 'Pediatric Dental Care',
+    desc: 'Specialized, gentle dental care designed for children — from routine checkups and fluoride treatments to behavior management, ensuring a comfortable, fear-free experience for every young patient.',
+    image: new URL('./assets/service-pediatric-dental-care.png', import.meta.url).href
   }
 ]
 const SPECIALISTS = [
@@ -72,7 +78,7 @@ const SPECIALISTS = [
     ]
   },
   {
-    name: 'Dr. Ramez Rahman, DMFs.',
+    name: 'Dr. Ramez Rahman, MDS.',
     title: 'Implantologist, Oral & Maxillofacial Surgeon',
     qualification: 'MDS',
     isHead: false,
@@ -104,6 +110,16 @@ const SPECIALISTS = [
       'Painless Root Canal treatment',
       'Smile Designing',
       'Aesthetic Ceramic Veneering'
+    ]
+  },
+  {
+    name: 'Dr. Chandra Kantha, MDS',
+    title: 'Pediatric Dentist',
+    qualification: 'MDS',
+    isHead: false,
+    expertise: [
+      'Dental trauma management',
+      'Advanced Behavior management including sedation and general anesthesia'
     ]
   }
 ]
@@ -142,6 +158,7 @@ const TESTIMONIALS = [
 function App() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const heroRef = useRef(null)
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50)
@@ -215,90 +232,92 @@ function App() {
       </header>
 
       <main>
-        <section id="home" className="hero ivory-hero">
+        <section id="home" className="hero-scroll-container" ref={heroRef}>
+          <div className="hero ivory-hero hero-sticky-element">
 
-          <div className="hero-silk-bg"></div>
+            <div className="hero-silk-bg"></div>
 
-          {/* Scattered Typography Layout */}
-          <div className="hero-content-wrapper">
+            {/* Scattered Typography Layout */}
+            <div className="hero-content-wrapper">
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 1.2, delay: 0.2, ease: "easeOut" }}
+                className="hero-text-row row-1"
+              >
+                <span className="font-thin">Innovative</span>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, x: -50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 1.2, delay: 0.4, ease: "easeOut" }}
+                className="hero-text-row row-2"
+              >
+                <span className="font-bold">Restoration</span>
+              </motion.div>
+
+              {/* Central 3D Asset now renders interactive scroll-driven canvas! */}
+              <div className="hero-center-asset">
+                <ScrollSequence scrollContainerRef={heroRef} />
+              </div>
+
+              <motion.div
+                initial={{ opacity: 0, x: 30 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 1.2, delay: 0.6, ease: "easeOut" }}
+                className="hero-text-row row-3"
+              >
+                <span className="font-light">for</span>
+                <span className="font-bold">Confident</span>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1.2, delay: 0.8, ease: "easeOut" }}
+                className="hero-text-row row-4"
+              >
+                <span className="font-bold">Smile</span>
+              </motion.div>
+
+            </div>
+            {/* Book a Consultation Button */}
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1.2, delay: 0.2, ease: "easeOut" }}
-              className="hero-text-row row-1"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1, delay: 1.2 }}
+              className="hero-cta-box"
             >
-              <span className="font-thin">Innovative</span>
+              <a href={CONTACT.whatsapp1} target="_blank" rel="noopener noreferrer" className="btn-ivory-pill">
+                Book a Consultation
+              </a>
             </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1.2, delay: 0.4, ease: "easeOut" }}
-              className="hero-text-row row-2"
-            >
-              <span className="font-bold">Restoration</span>
-            </motion.div>
-
-            {/* Central 3D Asset moved inside wrapper for interleaving */}
-            <div className="hero-center-asset">
-              <img src={new URL('./assets/background-removed-background-removed.png', import.meta.url).href} alt="Premium Dental Implant" />
+            <div className="hero-bottom-left">
+              <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1.2, delay: 1 }}
+                className="hero-stats-glass"
+              >
+                <div className="hero-stats">
+                  <div className="stat-item">
+                    <span className="stat-icon">✦</span>
+                    <span className="stat-value">1350+</span>
+                    <p className="stat-desc">
+                      Patients came to us with complex dental problems, restored with an individualized treatment plan, achieving a healthy smile and comfort.
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1.2, delay: 0.6, ease: "easeOut" }}
-              className="hero-text-row row-3"
-            >
-              <span className="font-light">for</span>
-              <span className="font-bold">Confident</span>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.2, delay: 0.8, ease: "easeOut" }}
-              className="hero-text-row row-4"
-            >
-              <span className="font-bold">Smile</span>
-            </motion.div>
+            {/* Accents */}
+            <div className="hero-accent accent-1">✦</div>
+            <div className="hero-accent accent-2">▲</div>
 
           </div>
-          {/* Book a Consultation Button */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 1.2 }}
-            className="hero-cta-box"
-          >
-            <a href={CONTACT.whatsapp1} target="_blank" rel="noopener noreferrer" className="btn-ivory-pill">
-              Book a Consultation
-            </a>
-          </motion.div>
-
-          <div className="hero-bottom-left">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.2, delay: 1 }}
-              className="hero-stats-glass"
-            >
-              <div className="hero-stats">
-                <div className="stat-item">
-                  <span className="stat-icon">✦</span>
-                  <span className="stat-value">1350+</span>
-                  <p className="stat-desc">
-                    Patients came to us with complex dental problems, restored with an individualized treatment plan, achieving a healthy smile and comfort.
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Accents */}
-          <div className="hero-accent accent-1">✦</div>
-          <div className="hero-accent accent-2">▲</div>
-
         </section>
 
         <div className="scroll-velocity-section">
@@ -349,12 +368,12 @@ function App() {
               <span className="section-tag">Doctors</span>
               <h2 className="section-title">Our <strong>Specialists</strong></h2>
             </div>
-            
+
             <div className="grid-specialists">
               {SPECIALISTS.map((doc, idx) => (
-                <div 
-                  key={idx} 
-                  className={`specialist-card ${doc.isHead ? 'specialist-card-head' : '' } reveal`}
+                <div
+                  key={idx}
+                  className={`specialist-card ${doc.isHead ? 'specialist-card-head' : ''} reveal`}
                 >
                   <PixelCard variant="ivory" noFocus={true}>
                     <div className="specialist-card-inner">
@@ -442,10 +461,10 @@ function App() {
                 <span className="stars">★★★★★</span>
                 <span className="count">based on Google Reviews</span>
               </div>
-              <a 
-                href="https://maps.app.goo.gl/aRGgAmyue1WrjofU7" 
-                target="_blank" 
-                rel="noopener noreferrer" 
+              <a
+                href="https://maps.app.goo.gl/aRGgAmyue1WrjofU7"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn-google-review"
               >
                 <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" className="btn-g-logo" />
